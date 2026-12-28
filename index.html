@@ -510,7 +510,7 @@ boot();
 /* ---------- backup ---------- */
 $('#backup').onclick=async()=>{
  const name='glow-up-backup-'+T()+'.json',file=new File([JSON.stringify(S)],name,{type:'application/json'});
- if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch{}return}
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(err){if(err.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $('#restore').onclick=()=>$('#file').click();
